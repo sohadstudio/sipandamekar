@@ -1513,36 +1513,48 @@
     }
 
     async function sendSinglePost(payload) {
-      if (!APP_CONFIG.SHEET_API_URL) return { ok: false, json: null };
+      if (!APP_CONFIG.SHEET_API_URL) {
+        return { ok: false, json: null, error: "URL API kosong" };
+      }
 
       try {
         const res = await fetch(APP_CONFIG.SHEET_API_URL, {
           method: "POST",
           redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        if (res.ok) {
-          const text = await res.text();
-          try {
-            const parsed = JSON.parse(text);
-            return { ok: parsed?.status !== "error", json: parsed };
-          } catch (parseErr) {
-            return { ok: true, json: null };
-          }
-        }
-      } catch (corsOrNetErr) {}
 
-      try {
-        await fetch(APP_CONFIG.SHEET_API_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        return { ok: true, json: null };
+        const text = await res.text();
+        let parsed = null;
+        try {
+          parsed = JSON.parse(text);
+        } catch (parseErr) {
+          return {
+            ok: res.ok,
+            json: null,
+            error: res.ok ? "" : `HTTP ${res.status}`
+          };
+        }
+
+        if (parsed && parsed.status === "error") {
+          return {
+            ok: false,
+            json: parsed,
+            error: parsed.message || "Error dari Apps Script"
+          };
+        }
+
+        return {
+          ok: true,
+          json: parsed,
+          error: parsed?.warning || ""
+        };
       } catch (err) {
-        return { ok: false, json: null };
+        return {
+          ok: false,
+          json: null,
+          error: err?.message || "Gagal terhubung ke Apps Script"
+        };
       }
     }
 
@@ -2581,8 +2593,8 @@
           event.target.value = "";
           return;
         }
-        if (file.size > 1.5 * 1024 * 1024) {
-          showToast("Ukuran file PDF maksimal 1,5 MB.");
+        if (file.size > 1 * 1024 * 1024) {
+          showToast("Ukuran file PDF maksimal 1 MB.");
           event.target.value = "";
           return;
         }
