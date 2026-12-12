@@ -7,10 +7,10 @@
   <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png" />
   <meta name="description" content="Sistem Pencatatan dan Arsip Nikah & Waqaf Digital Mekar Baru - KUA Kecamatan Mekar Baru, Kabupaten Tangerang" />
 
-  <!-- Google Fonts: Geist -->
+  <!-- Google Fonts: Geist & Geist Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700;800&family=Geist:wght@100..900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,6 +27,7 @@
         extend: {
           fontFamily: {
             sans: ['"Geist"', 'sans-serif'],
+            mono: ['"Geist Mono"', 'monospace'],
           },
           colors: {
             kua: {
@@ -58,9 +59,14 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .font-mono-code {
+      font-family: 'Geist Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
     .kua-pattern {
       background-image:
-        radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px),
         radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       background-size: 22px 22px;
       background-position: 0 0, 11px 11px;
@@ -68,7 +74,7 @@
 
     .kua-header-bg {
       background-color: #1B5E20;
-      background-image: linear-gradient(135deg, rgba(27, 94, 32, 0.72), rgba(44, 106, 70, 0.68)),
+      background-image: linear-gradient(135deg, rgba(27, 94, 32, 0.75), rgba(44, 106, 70, 0.68)),
         url("https://raw.githubusercontent.com/sohadstudio/Assets/main/headersipanda.png");
       background-size: cover;
       background-position: center;
@@ -101,6 +107,21 @@
       }
     }
 
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-pop {
+      animation: modalPop 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -124,8 +145,8 @@
       <div class="absolute -left-10 bottom-0 w-36 h-36 rounded-full bg-amber-300/10 blur-xl pointer-events-none"></div>
 
       <div class="flex items-center justify-between gap-3 relative z-10">
-        <div onclick="navigateTo('beranda')" class="flex items-center gap-3 cursor-pointer min-w-0">
-          <div class="w-12 h-12 flex items-center justify-center shrink-0">
+        <div onclick="navigateTo('beranda')" class="flex items-center gap-3 cursor-pointer min-w-0 group">
+          <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-sm p-1.5 border border-white/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png"
               alt="Logo Kementerian Agama RI"
@@ -137,7 +158,7 @@
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-none text-white truncate">KUA MEKAR BARU</h1>
               <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">KAB. TANGERANG</span>
             </div>
-            <p class="text-xs text-green-100/95 font-medium mt-1 truncate">Kode ID KUA: 3603331</p>
+            <p class="text-xs text-green-100/95 font-medium mt-1 truncate">Kode ID KUA: <span class="font-mono-code font-semibold">3603331</span></p>
           </div>
         </div>
       </div>
@@ -151,7 +172,6 @@
         </p>
       </div>
     </header>
-
     <!-- AREA KONTEN UTAMA -->
     <main class="px-4 sm:px-6 -mt-16 relative z-20 flex-1 space-y-5">
 
@@ -160,7 +180,7 @@
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-green-900/10 space-y-4">
           <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
             <div class="flex items-start gap-2.5 min-w-0">
-              <div class="w-10 h-10 rounded-2xl bg-[#f1f9f4] text-[#1B5E20] flex items-center justify-center shrink-0 mt-0.5">
+              <div class="w-10 h-10 rounded-2xl bg-[#f1f9f4] text-[#1B5E20] flex items-center justify-center shrink-0 mt-0.5 border border-green-900/10">
                 <i data-lucide="map-pin" class="w-5 h-5"></i>
               </div>
               <div class="min-w-0">
@@ -176,7 +196,7 @@
             </div>
 
             <div class="text-right shrink-0">
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-900 text-white tabular-nums">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-900 text-white font-mono-code shadow-sm">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span id="live-clock">00:00:00</span>
               </span>
@@ -188,12 +208,12 @@
               <p class="text-[11px] uppercase tracking-wider text-green-100 font-semibold">Waktu Sholat Berikutnya</p>
               <div class="flex items-baseline gap-2 mt-0.5 flex-wrap">
                 <span id="next-prayer-name" class="text-xl sm:text-2xl font-extrabold tracking-tight">Dzuhur</span>
-                <span id="next-prayer-time" class="text-sm font-bold text-amber-300 tabular-nums">11:50 WIB</span>
+                <span id="next-prayer-time" class="text-sm font-bold text-amber-300 font-mono-code">11:50 WIB</span>
               </div>
             </div>
             <div class="text-right bg-black/20 px-3.5 py-2 rounded-xl border border-white/15 shrink-0">
               <p class="text-[10px] uppercase tracking-wider text-green-100 font-medium">Menuju Adzan</p>
-              <p id="prayer-countdown" class="text-sm sm:text-base font-extrabold text-amber-300 tabular-nums mt-0.5">-00:00:00</p>
+              <p id="prayer-countdown" class="text-sm sm:text-base font-extrabold text-amber-300 font-mono-code mt-0.5">-00:00:00</p>
             </div>
           </div>
 
@@ -209,7 +229,7 @@
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <button type="button" onclick="navigateTo('pernikahan')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
+            <button type="button" onclick="navigateTo('pernikahan')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 hover:shadow-sm transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-[#d8eedf] text-[#1B5E20] flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="book-heart" class="w-6 h-6"></i>
               </div>
@@ -217,7 +237,7 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Cek &amp; Unduh Arsip</span>
             </button>
 
-            <button type="button" onclick="navigateTo('zakat')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-amber-50/80 border border-slate-200/80 hover:border-amber-300 transition active:scale-95">
+            <button type="button" onclick="navigateTo('zakat')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-amber-50/80 border border-slate-200/80 hover:border-amber-300 hover:shadow-sm transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="calculator" class="w-6 h-6"></i>
               </div>
@@ -225,7 +245,7 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Madzhab Syafi'i</span>
             </button>
 
-            <button type="button" onclick="navigateTo('pegawai')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-emerald-50/80 border border-slate-200/80 hover:border-[#2c6a46]/40 transition active:scale-95">
+            <button type="button" onclick="navigateTo('pegawai')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-emerald-50/80 border border-slate-200/80 hover:border-[#2c6a46]/40 hover:shadow-sm transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#2c6a46] flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="users" class="w-6 h-6"></i>
               </div>
@@ -233,7 +253,7 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Struktur KUA</span>
             </button>
 
-            <button type="button" onclick="navigateTo('waqaf')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
+            <button type="button" onclick="navigateTo('waqaf')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 hover:shadow-sm transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="landmark" class="w-6 h-6"></i>
               </div>
@@ -241,7 +261,7 @@
               <span class="text-[10px] text-slate-500 mt-0.5">AIW &amp; Tanah Waqaf</span>
             </button>
 
-            <button type="button" onclick="navigateTo('tanya')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
+            <button type="button" onclick="navigateTo('tanya')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 hover:shadow-sm transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-[#d8eedf] text-[#2E7D32] flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="message-circle-question" class="w-6 h-6"></i>
               </div>
@@ -249,7 +269,7 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Konsultasi WA</span>
             </button>
 
-            <button type="button" onclick="navigateTo('admin')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#1B5E20]/50 transition active:scale-95 relative">
+            <button type="button" onclick="navigateTo('admin')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#1B5E20]/50 hover:shadow-sm transition active:scale-95 relative">
               <span id="home-admin-badge" class="hidden absolute top-2.5 right-2.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#1B5E20] text-white">
                 AKTIF
               </span>
@@ -273,7 +293,7 @@
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
               <p class="font-bold text-slate-800">Jam Layanan Kantor</p>
-              <p class="text-slate-600 mt-0.5 leading-relaxed">Senin – Kamis: 07.30 – 16.00 WIB<br/>Jumat: 07.30 – 16.30 WIB</p>
+              <p class="text-slate-600 mt-0.5 leading-relaxed">Senin – Kamis: <span class="font-mono-code">07.30 – 16.00</span> WIB<br/>Jumat: <span class="font-mono-code">07.30 – 16.30</span> WIB</p>
             </div>
           </div>
         </div>
@@ -329,7 +349,7 @@
             </div>
 
             <div class="sm:col-span-3">
-              <button type="button" onclick="filterMarriageData()" class="w-full h-11 rounded-xl bg-[#1B5E20] hover:bg-[#2c6a46] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+              <button type="button" onclick="filterMarriageData()" class="w-full h-11 rounded-xl bg-[#1B5E20] hover:bg-[#2c6a46] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
                 <i data-lucide="search" class="w-4 h-4"></i>
                 <span>Cari Data</span>
               </button>
@@ -348,12 +368,13 @@
                 Terdaftar
               </button>
             </div>
-            <p id="marriage-count-label" class="text-[11px] font-semibold text-slate-500">Menampilkan 0 data</p>
+            <p id="marriage-count-label" class="text-[11px] font-semibold text-slate-500 font-mono-code">Menampilkan 0 data</p>
           </div>
         </div>
 
         <div id="marriage-results-container" class="space-y-3"></div>
       </section>
+
       <!-- 3. HALAMAN KALKULATOR ZAKAT (MADZHAB SYAFI'I) -->
       <section id="page-zakat" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -387,7 +408,7 @@
           <!-- TAB 1: ZAKAT MAL -->
           <div id="form-zakat-mal" class="zakat-form space-y-3.5">
             <div class="p-3 rounded-2xl bg-[#f1f9f4] border border-[#2c6a46]/20 text-[11px] text-slate-700 leading-relaxed">
-              <strong class="text-[#1B5E20]">Ketentuan Madzhab Syafi'i:</strong> Nisab emas <strong>85 gram</strong> atau perak <strong>595 gram</strong>, kepemilikan genap <strong>1 tahun Hijriah (Haul)</strong>, dikurangi <strong>hutang yang jatuh tempo</strong> saat haul tiba, kadar zakat <strong>2,5%</strong>.
+              <strong class="text-[#1B5E20]">Ketentuan Madzhab Syafi'i:</strong> Nisab emas <strong class="font-mono-code">85 gram</strong> atau perak <strong class="font-mono-code">595 gram</strong>, kepemilikan genap <strong>1 tahun Hijriah (Haul)</strong>, dikurangi <strong>hutang yang jatuh tempo</strong> saat haul tiba, kadar zakat <strong class="font-mono-code">2,5%</strong>.
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -400,29 +421,29 @@
               </div>
               <div>
                 <label id="mal-price-label" for="mal-metal-price" class="block text-xs font-bold text-slate-700 mb-1">Harga Emas / Gram (Rp)</label>
-                <input type="number" id="mal-metal-price" min="0" value="1500000" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                <input type="number" id="mal-metal-price" min="0" value="1500000" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="mal-cash" class="block text-xs font-bold text-slate-700 mb-1">Uang Tunai / Tabungan / Deposito (Rp)</label>
-                <input type="number" id="mal-cash" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                <input type="number" id="mal-cash" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
               </div>
               <div>
                 <label for="mal-gold" class="block text-xs font-bold text-slate-700 mb-1">Nilai Emas / Perak / Logam Mulia (Rp)</label>
-                <input type="number" id="mal-gold" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                <input type="number" id="mal-gold" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="mal-trade" class="block text-xs font-bold text-slate-700 mb-1">Modal &amp; Barang Dagangan / Piutang Lancar (Rp)</label>
-                <input type="number" id="mal-trade" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                <input type="number" id="mal-trade" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
               </div>
               <div>
                 <label for="mal-debt" class="block text-xs font-bold text-slate-700 mb-1">Hutang Jatuh Tempo Saat Haul (Rp)</label>
-                <input type="number" id="mal-debt" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                <input type="number" id="mal-debt" min="0" placeholder="0" oninput="calculateZakatMal()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
               </div>
             </div>
 
@@ -436,18 +457,18 @@
             <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2">
               <div class="flex justify-between text-xs text-slate-300">
                 <span>Batas Nisab:</span>
-                <span id="mal-nisab-display" class="font-bold text-amber-300">Rp 127.500.000</span>
+                <span id="mal-nisab-display" class="font-bold text-amber-300 font-mono-code">Rp 127.500.000</span>
               </div>
               <div class="flex justify-between text-xs text-slate-300">
                 <span>Harta Bersih (Setelah Hutang Jatuh Tempo):</span>
-                <span id="mal-net-display" class="font-bold text-white">Rp 0</span>
+                <span id="mal-net-display" class="font-bold text-white font-mono-code">Rp 0</span>
               </div>
               <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
                 <div>
                   <p class="text-[11px] text-slate-400">Status &amp; Kewajiban (2,5%):</p>
                   <p id="mal-status-text" class="text-xs font-bold text-amber-300 mt-0.5">Belum Mencapai Nisab</p>
                 </div>
-                <p id="mal-zakat-amount" class="text-lg sm:text-xl font-extrabold text-emerald-400 tabular-nums">Rp 0</p>
+                <p id="mal-zakat-amount" class="text-lg sm:text-xl font-extrabold text-emerald-400 font-mono-code">Rp 0</p>
               </div>
             </div>
           </div>
@@ -455,12 +476,12 @@
           <!-- TAB 2: ZAKAT FITRAH -->
           <div id="form-zakat-fitrah" class="zakat-form hidden space-y-3.5">
             <div class="p-3 rounded-2xl bg-[#f1f9f4] border border-[#2c6a46]/20 text-[11px] text-slate-700 leading-relaxed">
-              <strong class="text-[#1B5E20]">Ketentuan Madzhab Syafi'i:</strong> Zakat Fitrah sebesar <strong>1 Sha'</strong> makanan pokok (beras) per jiwa, setara <strong>2,5 kg</strong> atau <strong>2,7 kg</strong> beras.
+              <strong class="text-[#1B5E20]">Ketentuan Madzhab Syafi'i:</strong> Zakat Fitrah sebesar <strong>1 Sha'</strong> makanan pokok (beras) per jiwa, setara <strong class="font-mono-code">2,5 kg</strong> atau <strong class="font-mono-code">2,7 kg</strong> beras.
             </div>
 
             <div>
               <label for="fitrah-people" class="block text-xs font-bold text-slate-700 mb-1">Jumlah Jiwa</label>
-              <input type="number" id="fitrah-people" min="1" value="1" oninput="calculateZakatFitrah()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:border-[#1B5E20] focus:outline-none" />
+              <input type="number" id="fitrah-people" min="1" value="1" oninput="calculateZakatFitrah()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -473,18 +494,18 @@
               </div>
               <div>
                 <label for="fitrah-rice-price" class="block text-xs font-bold text-slate-700 mb-1">Harga Beras / Kg (Rp)</label>
-                <input type="number" id="fitrah-rice-price" min="0" value="15000" oninput="calculateZakatFitrah()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                <input type="number" id="fitrah-rice-price" min="0" value="15000" oninput="calculateZakatFitrah()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
               </div>
             </div>
 
             <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2">
               <div class="flex justify-between items-center">
                 <span class="text-xs text-slate-300">Total Beras Wajib:</span>
-                <span id="fitrah-total-kg" class="text-base font-extrabold text-amber-300 tabular-nums">2,7 Kg</span>
+                <span id="fitrah-total-kg" class="text-base font-extrabold text-amber-300 font-mono-code">2,7 Kg</span>
               </div>
               <div class="pt-2 border-t border-white/10 flex justify-between items-center">
                 <span class="text-xs text-slate-300">Perkiraan Nilai Uang:</span>
-                <span id="fitrah-total-rp" class="text-lg font-extrabold text-emerald-400 tabular-nums">Rp 40.500</span>
+                <span id="fitrah-total-rp" class="text-lg font-extrabold text-emerald-400 font-mono-code">Rp 40.500</span>
               </div>
             </div>
           </div>
@@ -492,7 +513,7 @@
           <!-- TAB 3: ZAKAT PERTANIAN -->
           <div id="form-zakat-pertanian" class="zakat-form hidden space-y-3.5">
             <div class="p-3 rounded-2xl bg-[#f1f9f4] border border-[#2c6a46]/20 text-[11px] text-slate-700 leading-relaxed">
-              <strong class="text-[#1B5E20]">Ketentuan Madzhab Syafi'i:</strong> Nisab hasil panen adalah <strong>5 wasaq</strong> (<strong>653 kg gabah</strong> atau <strong>520 kg beras</strong>), dikeluarkan tiap panen dengan kadar <strong>10%</strong> (tadah hujan/air alami) atau <strong>5%</strong> (irigasi berbiaya).
+              <strong class="text-[#1B5E20]">Ketentuan Madzhab Syafi'i:</strong> Nisab hasil panen adalah <strong>5 wasaq</strong> (<strong class="font-mono-code">653 kg gabah</strong> atau <strong class="font-mono-code">520 kg beras</strong>), dikeluarkan tiap panen dengan kadar <strong class="font-mono-code">10%</strong> (tadah hujan/air alami) atau <strong class="font-mono-code">5%</strong> (irigasi berbiaya).
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -514,7 +535,7 @@
 
             <div>
               <label for="agri-weight" class="block text-xs font-bold text-slate-700 mb-1">Berat Hasil Panen (Kg)</label>
-              <input type="number" id="agri-weight" min="0" placeholder="Contoh: 700" oninput="calculateZakatPertanian()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:border-[#1B5E20] focus:outline-none" />
+              <input type="number" id="agri-weight" min="0" placeholder="Contoh: 700" oninput="calculateZakatPertanian()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
             </div>
 
             <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2">
@@ -524,13 +545,12 @@
               </div>
               <div class="pt-2 border-t border-white/10 flex justify-between items-center">
                 <span class="text-xs text-slate-300">Zakat Pertanian Wajib:</span>
-                <span id="agri-zakat-kg" class="text-lg font-extrabold text-emerald-400 tabular-nums">0 Kg</span>
+                <span id="agri-zakat-kg" class="text-lg font-extrabold text-emerald-400 font-mono-code">0 Kg</span>
               </div>
             </div>
           </div>
         </div>
       </section>
-
       <!-- 4. HALAMAN DAFTAR PEGAWAI -->
       <section id="page-pegawai" class="page-section space-y-4">
         <div class="flex items-center justify-between">
@@ -602,7 +622,7 @@
 
           <div class="flex items-center justify-between pt-0.5">
             <span class="text-[11px] text-slate-500">Wilayah Kec. Mekar Baru, Kab. Tangerang</span>
-            <p id="waqaf-count-label" class="text-[11px] font-semibold text-slate-600">Menampilkan 0 data</p>
+            <p id="waqaf-count-label" class="text-[11px] font-semibold text-slate-600 font-mono-code">Menampilkan 0 data</p>
           </div>
         </div>
 
@@ -647,7 +667,7 @@
               </div>
               <div>
                 <label for="consult-phone" class="block text-xs font-bold text-slate-700 mb-1">No. HP / WA (Opsional)</label>
-                <input type="tel" id="consult-phone" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1B5E20] focus:outline-none" />
+                <input type="tel" id="consult-phone" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-mono-code focus:border-[#1B5E20] focus:outline-none" />
               </div>
             </div>
 
@@ -666,7 +686,7 @@
 
             <button type="submit" class="w-full py-3.5 px-4 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
               <i data-lucide="send" class="w-4 h-4"></i>
-              <span>Kirim ke WhatsApp KUA (6285111311421)</span>
+              <span>Kirim ke WhatsApp KUA (<span class="font-mono-code">6285111311421</span>)</span>
             </button>
           </form>
         </div>
@@ -687,7 +707,7 @@
         <!-- Form Login Pegawai -->
         <div id="admin-login-view" class="bg-white rounded-3xl p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
           <div class="text-center max-w-sm mx-auto space-y-1.5">
-            <div class="w-12 h-12 rounded-2xl bg-[#f1f9f4] text-[#1B5E20] flex items-center justify-center mx-auto">
+            <div class="w-12 h-12 rounded-2xl bg-[#f1f9f4] text-[#1B5E20] flex items-center justify-center mx-auto border border-green-900/10">
               <i data-lucide="lock-keyhole" class="w-6 h-6"></i>
             </div>
             <h2 class="text-lg font-extrabold text-slate-900">Login Pegawai KUA</h2>
@@ -702,7 +722,7 @@
 
             <div>
               <label for="login-pin" class="block text-xs font-bold text-slate-700 mb-1">PIN / Kata Sandi</label>
-              <input type="password" id="login-pin" required placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold focus:border-[#1B5E20] focus:outline-none" />
+              <input type="password" id="login-pin" required placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
             </div>
 
             <button type="submit" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
@@ -765,11 +785,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="input-no-akta" class="block text-xs font-bold text-slate-700 mb-1">Nomor Akta Nikah *</label>
-                    <input type="text" id="input-no-akta" required placeholder="Contoh: 0155/020/XI/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                    <input type="text" id="input-no-akta" required placeholder="Contoh: 0155/020/XI/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
                   </div>
                   <div>
                     <label for="input-tgl-akad" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Akad *</label>
-                    <input type="date" id="input-tgl-akad" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                    <input type="date" id="input-tgl-akad" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
                   </div>
                 </div>
 
@@ -876,11 +896,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="input-no-aiw" class="block text-xs font-bold text-slate-700 mb-1">Nomor AIW *</label>
-                    <input type="text" id="input-no-aiw" required placeholder="Contoh: AIW-004/MKB/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                    <input type="text" id="input-no-aiw" required placeholder="Contoh: AIW-004/MKB/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
                   </div>
                   <div>
                     <label for="input-tgl-ikrar" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Ikrar *</label>
-                    <input type="date" id="input-tgl-ikrar" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                    <input type="date" id="input-tgl-ikrar" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
                   </div>
                 </div>
 
@@ -902,7 +922,7 @@
                   </div>
                   <div>
                     <label for="input-luas-nilai" class="block text-xs font-bold text-slate-700 mb-1">Luas / Nilai *</label>
-                    <input type="text" id="input-luas-nilai" required placeholder="Contoh: 450 m2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
+                    <input type="text" id="input-luas-nilai" required placeholder="Contoh: 450 m2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold font-mono-code focus:border-[#1B5E20] focus:outline-none" />
                   </div>
                 </div>
 
@@ -971,9 +991,8 @@
       </section>
 
     </main>
-
     <!-- BOTTOM NAVIGATION BAR -->
-    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-1 py-1.5 z-40">
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-1 py-1.5 z-40 shadow-lg shadow-slate-900/5">
       <div class="grid grid-cols-7 gap-0.5">
         <button type="button" onclick="navigateTo('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#1B5E20] font-bold transition">
           <i data-lucide="home" class="w-4 h-4"></i>
@@ -1015,7 +1034,7 @@
 
   <!-- MODAL PREVIEW DOKUMEN ARSIP -->
   <div id="pdf-preview-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div id="pdf-preview-card" class="bg-white rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-all">
+    <div id="pdf-preview-card" class="modal-pop bg-white rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-all">
       <div class="px-5 py-4 bg-[#1B5E20] text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i data-lucide="file-text" class="w-4 h-4 text-amber-300"></i>
@@ -1040,11 +1059,42 @@
     </div>
   </div>
 
+  <!-- MODAL KONFIRMASI AKSI (PERBARUI & HAPUS DATA) -->
+  <div id="confirm-action-modal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-pop bg-white rounded-3xl w-full max-w-sm shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="p-5 space-y-3">
+        <div class="flex items-start gap-3">
+          <div id="confirm-icon-wrap" class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+            <i id="confirm-icon" data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="confirm-modal-title" class="text-sm sm:text-base font-extrabold text-slate-900">Konfirmasi Aksi</h3>
+            <p id="confirm-modal-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Apakah Anda yakin ingin melanjutkan tindakan ini?
+            </p>
+          </div>
+        </div>
+
+        <div id="confirm-modal-detail" class="hidden rounded-2xl bg-[#f7faf8] border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-700 space-y-1"></div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+        <button type="button" id="confirm-cancel-btn" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
+          Batal
+        </button>
+        <button type="button" id="confirm-proceed-btn" class="py-2.5 px-3 rounded-xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+          <span id="confirm-proceed-label">Lanjutkan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notifikasi -->
-  <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl items-center gap-2">
+  <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl items-center gap-2 border border-white/10">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="toast-message">Berhasil</span>
   </div>
+
   <!-- =====================================================================
        JAVASCRIPT UTAMA SIPANDA MEKAR (TERHUBUNG GOOGLE SHEETS & APPS SCRIPT)
   ===================================================================== -->
@@ -1238,6 +1288,88 @@
       } catch (e) {}
     }
 
+    /**
+     * POPUP KONFIRMASI AKSI (PERBARUI & HAPUS DATA)
+     */
+    function openActionConfirm({
+      title = "Konfirmasi Aksi",
+      message = "Apakah Anda yakin ingin melanjutkan?",
+      detailLines = [],
+      confirmText = "Lanjutkan",
+      variant = "update", // "update" | "delete"
+      onConfirm = null
+    }) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("confirm-action-modal");
+        const titleEl = document.getElementById("confirm-modal-title");
+        const descEl = document.getElementById("confirm-modal-desc");
+        const detailEl = document.getElementById("confirm-modal-detail");
+        const iconWrap = document.getElementById("confirm-icon-wrap");
+        const iconEl = document.getElementById("confirm-icon");
+        const cancelBtn = document.getElementById("confirm-cancel-btn");
+        const proceedBtn = document.getElementById("confirm-proceed-btn");
+        const proceedLabel = document.getElementById("confirm-proceed-label");
+
+        if (!modal || !titleEl || !descEl || !cancelBtn || !proceedBtn) {
+          resolve(false);
+          return;
+        }
+
+        titleEl.textContent = title;
+        descEl.textContent = message;
+        if (proceedLabel) proceedLabel.textContent = confirmText;
+
+        if (detailEl) {
+          const validLines = (Array.isArray(detailLines) ? detailLines : []).filter(Boolean);
+          if (validLines.length > 0) {
+            detailEl.innerHTML = validLines
+              .map(line => `<div class="truncate">${line}</div>`)
+              .join("");
+            detailEl.classList.remove("hidden");
+          } else {
+            detailEl.innerHTML = "";
+            detailEl.classList.add("hidden");
+          }
+        }
+
+        const isDelete = variant === "delete";
+        if (iconWrap) {
+          iconWrap.className = isDelete
+            ? "w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center shrink-0"
+            : "w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0";
+        }
+        if (iconEl) {
+          iconEl.setAttribute("data-lucide", isDelete ? "trash-2" : "file-check");
+        }
+        proceedBtn.className = isDelete
+          ? "py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition"
+          : "py-2.5 px-3 rounded-xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition";
+
+        const cleanup = (result) => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          cancelBtn.removeEventListener("click", handleCancel);
+          proceedBtn.removeEventListener("click", handleProceed);
+          resolve(result);
+        };
+
+        const handleCancel = () => cleanup(false);
+        const handleProceed = async () => {
+          cleanup(true);
+          if (typeof onConfirm === "function") {
+            await onConfirm();
+          }
+        };
+
+        cancelBtn.addEventListener("click", handleCancel);
+        proceedBtn.addEventListener("click", handleProceed);
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        refreshIcons();
+      });
+    }
+
     function getAvatarFallbackDataUrl(nama) {
       const cleanName = String(nama || "KUA").trim();
       const parts = cleanName.split(/\s+/).filter(Boolean);
@@ -1418,7 +1550,7 @@
                   : "bg-[#f7faf8] text-slate-800 border-slate-200/70"
               }">
                 <p class="text-[10px] font-semibold ${active ? "text-green-100" : "text-slate-500"}">${p.name}</p>
-                <p class="text-xs sm:text-sm font-extrabold mt-0.5 tabular-nums ${active ? "text-amber-300" : "text-slate-900"}">${p.time}</p>
+                <p class="text-xs sm:text-sm font-extrabold mt-0.5 font-mono-code ${active ? "text-amber-300" : "text-slate-900"}">${p.time}</p>
               </div>
             `;
           }).join("");
@@ -1776,11 +1908,11 @@
       }
 
       container.innerHTML = list.map(item => `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md shadow-green-950/5 border border-slate-100 space-y-3">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md shadow-green-950/5 border border-slate-100 hover:border-[#2E7D32]/25 transition space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Nomor Akta Nikah</span>
-              <span class="text-xs sm:text-sm font-extrabold text-[#1B5E20]">${item.noAkta}</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#1B5E20] font-mono-code tracking-tight">${item.noAkta}</span>
             </div>
             <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full ${
               item.status === "Arsip Terverifikasi"
@@ -1871,7 +2003,7 @@
             </div>
             <div class="text-center">
               <h4 class="text-xs font-extrabold uppercase">Bukti Pencatatan &amp; Arsip Nikah</h4>
-              <p class="text-[11px] font-bold text-[#2c6a46] mt-0.5">No. Akta: ${record.noAkta || "-"}</p>
+              <p class="text-[11px] font-bold text-[#2c6a46] font-mono-code mt-0.5">No. Akta: ${record.noAkta || "-"}</p>
             </div>
             <div class="space-y-2 border-t border-slate-100 pt-2">
               <div class="flex justify-between gap-2"><span class="text-slate-500">Nama Suami</span><span class="font-bold text-right">${record.suami || "-"}</span></div>
@@ -2206,7 +2338,7 @@
             </div>
             <p class="text-xs font-extrabold text-slate-900 mt-2.5 leading-snug uppercase">${staff.nama}</p>
             <p class="text-[10px] font-bold uppercase tracking-wider text-[#1B5E20] mt-0.5">${staff.jabatan}</p>
-            ${showNip ? `<p class="text-[10px] text-slate-500 mt-0.5 tabular-nums">NIP. ${cleanNip}</p>` : ""}
+            ${showNip ? `<p class="text-[10px] text-slate-500 mt-0.5 font-mono-code">NIP. ${cleanNip}</p>` : ""}
           </div>
         `;
       }).join("");
@@ -2270,11 +2402,11 @@
       }
 
       container.innerHTML = list.map(item => `
-        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md shadow-green-950/5 border border-slate-100 space-y-3">
+        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md shadow-green-950/5 border border-slate-100 hover:border-[#2E7D32]/25 transition space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Nomor AIW</span>
-              <span class="text-xs sm:text-sm font-extrabold text-[#1B5E20]">${item.noAiw}</span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#1B5E20] font-mono-code tracking-tight">${item.noAiw}</span>
             </div>
             <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full ${
               item.status === "Sertifikat Wakaf Terbit"
@@ -2299,7 +2431,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
             <div><strong class="text-slate-800">Jenis Harta:</strong> ${item.jenisHarta}</div>
-            <div><strong class="text-slate-800">Luas / Nilai:</strong> ${item.luasNilai}</div>
+            <div><strong class="text-slate-800">Luas / Nilai:</strong> <span class="font-mono-code font-semibold text-slate-800">${item.luasNilai}</span></div>
             <div><strong class="text-slate-800">Tgl. Ikrar:</strong> ${item.tglIkrar}</div>
             <div><strong class="text-slate-800">Peruntukan:</strong> ${item.peruntukan}</div>
           </div>
@@ -2665,6 +2797,21 @@
           return;
         }
 
+        if (editId) {
+          const confirmed = await openActionConfirm({
+            title: "Konfirmasi Perbarui Data Nikah",
+            message: "Perubahan data arsip pernikahan ini akan disimpan dan disinkronkan ke Google Sheets.",
+            detailLines: [
+              `<strong>No. Akta:</strong> <span class="font-mono-code">${noAkta}</span>`,
+              `<strong>Pasangan:</strong> ${suami} &amp; ${istri}`,
+              `<strong>Status:</strong> ${status}`
+            ],
+            confirmText: "Ya, Perbarui",
+            variant: "update"
+          });
+          if (!confirmed) return;
+        }
+
         const tahun = tglRaw.substring(0, 4);
         const tglFormatted = formatTanggalIndo(tglRaw);
         const pdfBase64ToSend = uploadedPdfDataUrl || "";
@@ -2778,7 +2925,7 @@
         const btnEl = document.getElementById("submit-admin-marriage-btn");
         const cancelEl = document.getElementById("cancel-edit-btn");
 
-        if (titleEl) titleEl.textContent = `Edit Data: ${rec.noAkta}`;
+        if (titleEl) titleEl.innerHTML = `Edit Data: <span class="font-mono-code text-[#1B5E20]">${rec.noAkta}</span>`;
         if (btnEl) btnEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Perbarui Data di Google Sheets</span>`;
         cancelEl?.classList.remove("hidden");
         refreshIcons();
@@ -2819,6 +2966,19 @@
         const idx = MARRIAGE_DATABASE.findIndex(m => String(m.id) === String(id));
         if (idx === -1) return;
 
+        const target = MARRIAGE_DATABASE[idx];
+        const confirmed = await openActionConfirm({
+          title: "Hapus Data Pernikahan?",
+          message: "Data arsip pernikahan ini akan dihapus dari daftar dan disinkronkan ke Google Sheets.",
+          detailLines: [
+            `<strong>No. Akta:</strong> <span class="font-mono-code">${target.noAkta}</span>`,
+            `<strong>Pasangan:</strong> ${target.suami} &amp; ${target.istri}`
+          ],
+          confirmText: "Ya, Hapus",
+          variant: "delete"
+        });
+        if (!confirmed) return;
+
         const [deleted] = MARRIAGE_DATABASE.splice(idx, 1);
         saveLocalCaches();
         filterMarriageData();
@@ -2854,6 +3014,21 @@
         if (!noAiw || !tglRaw || !wakif || !nadzir || !jenisHarta || !luasNilai || !lokasiWaqaf || !peruntukan) {
           showToast("Lengkapi seluruh kolom waqaf bertanda bintang (*).");
           return;
+        }
+
+        if (editId) {
+          const confirmed = await openActionConfirm({
+            title: "Konfirmasi Perbarui Data Waqaf",
+            message: "Perubahan data arsip waqaf ini akan disimpan dan disinkronkan ke Google Sheets.",
+            detailLines: [
+              `<strong>No. AIW:</strong> <span class="font-mono-code">${noAiw}</span>`,
+              `<strong>Wakif / Nadzir:</strong> ${wakif} • ${nadzir}`,
+              `<strong>Status:</strong> ${status}`
+            ],
+            confirmText: "Ya, Perbarui",
+            variant: "update"
+          });
+          if (!confirmed) return;
         }
 
         const tglFormatted = formatTanggalIndo(tglRaw);
@@ -2972,7 +3147,7 @@
         const btnEl = document.getElementById("submit-admin-waqaf-btn");
         const cancelEl = document.getElementById("cancel-waqaf-edit-btn");
 
-        if (titleEl) titleEl.textContent = `Edit Waqaf: ${rec.noAiw}`;
+        if (titleEl) titleEl.innerHTML = `Edit Waqaf: <span class="font-mono-code text-[#1B5E20]">${rec.noAiw}</span>`;
         if (btnEl) btnEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Perbarui Data Waqaf</span>`;
         cancelEl?.classList.remove("hidden");
         refreshIcons();
@@ -3007,6 +3182,19 @@
       try {
         const idx = WAQAF_DATABASE.findIndex(w => String(w.id) === String(id));
         if (idx === -1) return;
+
+        const target = WAQAF_DATABASE[idx];
+        const confirmed = await openActionConfirm({
+          title: "Hapus Data Waqaf?",
+          message: "Data arsip waqaf ini akan dihapus dari daftar dan disinkronkan ke Google Sheets.",
+          detailLines: [
+            `<strong>No. AIW:</strong> <span class="font-mono-code">${target.noAiw}</span>`,
+            `<strong>Wakif:</strong> ${target.wakif} • ${target.lokasiWaqaf}`
+          ],
+          confirmText: "Ya, Hapus",
+          variant: "delete"
+        });
+        if (!confirmed) return;
 
         const [deleted] = WAQAF_DATABASE.splice(idx, 1);
         saveLocalCaches();
@@ -3048,9 +3236,9 @@
       }
 
       tbody.innerHTML = rows.map(item => `
-        <tr>
+        <tr class="hover:bg-[#f7faf8]/80 transition">
           <td class="py-3 px-3 align-top">
-            <p class="font-bold text-[#1B5E20]">${item.noAkta}</p>
+            <p class="font-bold text-[#1B5E20] font-mono-code">${item.noAkta}</p>
             <p class="text-[11px] text-slate-500">${item.tglAkad}</p>
           </td>
           <td class="py-3 px-3 align-top">
@@ -3098,9 +3286,9 @@
       }
 
       tbody.innerHTML = rows.map(item => `
-        <tr>
+        <tr class="hover:bg-[#f7faf8]/80 transition">
           <td class="py-3 px-3 align-top">
-            <p class="font-bold text-[#1B5E20]">${item.noAiw}</p>
+            <p class="font-bold text-[#1B5E20] font-mono-code">${item.noAiw}</p>
             <p class="text-[11px] text-slate-500">${item.tglIkrar}</p>
           </td>
           <td class="py-3 px-3 align-top">
@@ -3108,7 +3296,7 @@
             <p class="text-[11px] text-slate-600">${item.nadzir}</p>
           </td>
           <td class="py-3 px-3 align-top">
-            <p class="text-[11px] text-slate-700">${item.jenisHarta} (${item.luasNilai})</p>
+            <p class="text-[11px] text-slate-700">${item.jenisHarta} (<span class="font-mono-code">${item.luasNilai}</span>)</p>
             <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 ${
               item.status === "Sertifikat Wakaf Terbit"
                 ? "bg-[#f1f9f4] text-[#1B5E20]"
