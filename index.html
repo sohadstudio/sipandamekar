@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SiPanda Mekar - KUA Kec. Mekar Baru</title>
+  <title>SiPanda Mekar</title>
   <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png" />
   <meta name="description" content="Sistem Pencatatan dan Arsip Nikah & Waqaf Digital Mekar Baru - KUA Kecamatan Mekar Baru, Kabupaten Tangerang" />
 
@@ -58,7 +58,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Pola geometris halus bernuansa KUA */
     .kua-pattern {
       background-image:
         radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
@@ -67,7 +66,6 @@
       background-position: 0 0, 11px 11px;
     }
 
-    /* Background gambar custom untuk header */
     .kua-header-bg {
       background-color: #1B5E20;
       background-image: linear-gradient(135deg, rgba(27, 94, 32, 0.72), rgba(44, 106, 70, 0.68)),
@@ -77,14 +75,12 @@
       background-repeat: no-repeat;
     }
 
-    /* Pola titik halus untuk kartu daftar pegawai */
     .roster-pattern {
       background-color: #f9fbf9;
       background-image: radial-gradient(rgba(27, 94, 32, 0.11) 1.25px, transparent 1.25px);
       background-size: 20px 20px;
     }
 
-    /* Transisi halaman SPA */
     .page-section {
       display: none;
       animation: fadeSlideIn 0.24s ease-out;
@@ -105,7 +101,6 @@
       }
     }
 
-    /* Scrollbar rapi */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -121,21 +116,15 @@
 </head>
 <body class="min-h-screen bg-[#e9efe9] text-slate-900">
 
-  <!-- =====================================================================
-       WADAH UTAMA APLIKASI (RESPONSIVE MOBILE & DESKTOP)
-  ===================================================================== -->
   <div class="w-full max-w-2xl mx-auto min-h-screen bg-[#f7faf8] shadow-xl shadow-green-950/10 flex flex-col relative pb-24">
 
-    <!-- ===================================================================
-         HEADER KUA MEKAR BARU
-    =================================================================== -->
+    <!-- HEADER KUA MEKAR BARU -->
     <header class="kua-header-bg text-white pt-6 pb-24 px-4 sm:px-6 rounded-b-[2rem] relative overflow-hidden">
       <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
       <div class="absolute -left-10 bottom-0 w-36 h-36 rounded-full bg-amber-300/10 blur-xl pointer-events-none"></div>
 
       <div class="flex items-center justify-between gap-3 relative z-10">
         <div onclick="navigateTo('beranda')" class="flex items-center gap-3 cursor-pointer min-w-0">
-          <!-- Logo Kementerian Agama RI -->
           <div class="w-12 h-12 flex items-center justify-center shrink-0">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Kementerian_Agama_new_logo.png"
@@ -163,16 +152,11 @@
       </div>
     </header>
 
-    <!-- ===================================================================
-         AREA KONTEN UTAMA (7 HALAMAN DALAM 1 FILE)
-    =================================================================== -->
+    <!-- AREA KONTEN UTAMA -->
     <main class="px-4 sm:px-6 -mt-16 relative z-20 flex-1 space-y-5">
 
-      <!-- -----------------------------------------------------------------
-1. HALAMAN BERANDA
-      ------------------------------------------------------------------ -->
+      <!-- 1. HALAMAN BERANDA -->
       <section id="page-beranda" class="page-section active space-y-5">
-        <!-- Kartu Jadwal Sholat Kecamatan Mekar Baru -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-green-900/10 space-y-4">
           <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
             <div class="flex items-start gap-2.5 min-w-0">
@@ -199,7 +183,6 @@
             </div>
           </div>
 
-          <!-- Sorotan Waktu Sholat Berikutnya & Countdown -->
           <div class="bg-gradient-to-r from-[#1B5E20] via-[#2c6a46] to-[#2E7D32] rounded-2xl p-4 text-white flex items-center justify-between gap-3 shadow-md shadow-green-900/15 kua-pattern">
             <div>
               <p class="text-[11px] uppercase tracking-wider text-green-100 font-semibold">Waktu Sholat Berikutnya</p>
@@ -214,23 +197,18 @@
             </div>
           </div>
 
-          <!-- 5 Waktu Sholat Harian -->
-          <div id="prayer-times-grid" class="grid grid-cols-5 gap-1.5 sm:gap-2">
-            <!-- Diisi otomatis oleh JavaScript -->
-          </div>
+          <div id="prayer-times-grid" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
         </div>
 
-        <!-- Menu Utama Layanan -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Menu Utama Layanan</h3>
-              <p class="text-xs text-slate-500">Layanan publik dan pengelolaan internal KUA Kec. Mekar Baru</p>
+              <p class="text-xs text-slate-500">Layanan publik dan pengelolaan internal KUA Mekar Baru</p>
             </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <!-- 1. Data Pernikahan -->
             <button type="button" onclick="navigateTo('pernikahan')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-[#d8eedf] text-[#1B5E20] flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="book-heart" class="w-6 h-6"></i>
@@ -239,7 +217,6 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Cek &amp; Unduh Arsip</span>
             </button>
 
-            <!-- 2. Kalkulator Zakat -->
             <button type="button" onclick="navigateTo('zakat')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-amber-50/80 border border-slate-200/80 hover:border-amber-300 transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="calculator" class="w-6 h-6"></i>
@@ -248,7 +225,6 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Madzhab Syafi'i</span>
             </button>
 
-            <!-- 3. Daftar Pegawai -->
             <button type="button" onclick="navigateTo('pegawai')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-emerald-50/80 border border-slate-200/80 hover:border-[#2c6a46]/40 transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-[#2c6a46] flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="users" class="w-6 h-6"></i>
@@ -257,7 +233,6 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Struktur KUA</span>
             </button>
 
-            <!-- 4. Waqaf -->
             <button type="button" onclick="navigateTo('waqaf')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="landmark" class="w-6 h-6"></i>
@@ -266,7 +241,6 @@
               <span class="text-[10px] text-slate-500 mt-0.5">AIW &amp; Tanah Waqaf</span>
             </button>
 
-            <!-- 5. Tanya KUA -->
             <button type="button" onclick="navigateTo('tanya')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#2E7D32]/40 transition active:scale-95">
               <div class="w-12 h-12 rounded-2xl bg-[#d8eedf] text-[#2E7D32] flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="message-circle-question" class="w-6 h-6"></i>
@@ -275,7 +249,6 @@
               <span class="text-[10px] text-slate-500 mt-0.5">Konsultasi WA</span>
             </button>
 
-            <!-- 6. Login Pegawai -->
             <button type="button" onclick="navigateTo('admin')" class="group flex flex-col items-center text-center p-3 sm:p-3.5 rounded-2xl bg-[#f7faf8] hover:bg-[#f1f9f4] border border-slate-200/80 hover:border-[#1B5E20]/50 transition active:scale-95 relative">
               <span id="home-admin-badge" class="hidden absolute top-2.5 right-2.5 text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#1B5E20] text-white">
                 AKTIF
@@ -289,7 +262,6 @@
           </div>
         </div>
 
-        <!-- Informasi Singkat KUA Kecamatan Mekar Baru -->
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-100 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900">Profil Pelayanan KUA Mekar Baru</h3>
@@ -307,9 +279,7 @@
         </div>
       </section>
 
-      <!-- -----------------------------------------------------------------
-2. HALAMAN DATA PERNIKAHAN (PENCARIAN & UNDUH PDF)
-      ------------------------------------------------------------------ -->
+      <!-- 2. HALAMAN DATA PERNIKAHAN -->
       <section id="page-pernikahan" class="page-section space-y-4">
         <div class="flex items-center justify-between">
           <button type="button" onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20 transition">
@@ -324,7 +294,7 @@
         <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-100 space-y-4">
           <div class="bg-gradient-to-r from-[#1B5E20] to-[#2c6a46] rounded-2xl p-4 sm:p-5 text-white kua-pattern">
             <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 text-green-100">
-              Arsip Digital KUA Kec. Mekar Baru
+              Arsip Digital KUA Mekar Baru
             </span>
             <h2 class="text-lg sm:text-xl font-extrabold mt-2">Cek Status &amp; Arsip Pernikahan</h2>
             <p class="text-xs text-green-100/95 mt-1">
@@ -332,7 +302,6 @@
             </p>
           </div>
 
-          <!-- Form Pencarian + Filter Tahun -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-3">
               <label for="search-year-filter" class="sr-only">Filter Tahun</label>
@@ -367,7 +336,6 @@
             </div>
           </div>
 
-          <!-- Filter Status & Jumlah Data -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1.5 flex-wrap">
               <button type="button" onclick="setStatusFilter('ALL', this)" class="status-chip text-[11px] font-bold px-3 py-1 rounded-full bg-[#1B5E20] text-white transition">
@@ -384,15 +352,9 @@
           </div>
         </div>
 
-        <!-- Hasil Pencarian Pernikahan -->
-        <div id="marriage-results-container" class="space-y-3">
-          <!-- Dirender oleh JavaScript -->
-        </div>
+        <div id="marriage-results-container" class="space-y-3"></div>
       </section>
-
-      <!-- -----------------------------------------------------------------
-3. HALAMAN KALKULATOR ZAKAT (MADZHAB SYAFI'I)
-      ------------------------------------------------------------------ -->
+      <!-- 3. HALAMAN KALKULATOR ZAKAT (MADZHAB SYAFI'I) -->
       <section id="page-zakat" class="page-section space-y-4">
         <div class="flex items-center justify-between">
           <button type="button" onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20 transition">
@@ -410,7 +372,6 @@
             <p class="text-xs text-slate-500 mt-0.5">Perhitungan zakat dengan ketentuan nisab, haul 1 tahun Hijriah, pengurangan hutang jatuh tempo, dan kadar Syafi'iyyah.</p>
           </div>
 
-          <!-- Tab Pilihan Zakat -->
           <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-100 rounded-2xl">
             <button type="button" id="tab-zakat-mal" onclick="switchZakatTab('mal')" class="zakat-tab py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-[#1B5E20] shadow-sm transition">
               Zakat Mal
@@ -569,9 +530,8 @@
           </div>
         </div>
       </section>
-      <!-- -----------------------------------------------------------------
-4. HALAMAN DAFTAR PEGAWAI
-      ------------------------------------------------------------------ -->
+
+      <!-- 4. HALAMAN DAFTAR PEGAWAI -->
       <section id="page-pegawai" class="page-section space-y-4">
         <div class="flex items-center justify-between">
           <button type="button" onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20 transition">
@@ -585,20 +545,16 @@
 
         <div class="roster-pattern rounded-3xl p-4 sm:p-5 shadow-lg shadow-green-950/5 border border-slate-200/80 space-y-5">
           <div class="text-center">
-            <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#1B5E20]">KUA Kec. Mekar Baru, Kab. Tangerang</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#1B5E20]">KUA Mekar Baru</span>
             <h2 class="text-xl font-extrabold text-slate-900 uppercase mt-1">Daftar Pegawai</h2>
             <div class="w-14 h-1 bg-[#1B5E20] rounded-full mx-auto mt-2"></div>
           </div>
 
-          <div id="staff-roster-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-            <!-- Kartu pegawai dirender oleh JavaScript -->
-          </div>
+          <div id="staff-roster-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
         </div>
       </section>
 
-      <!-- -----------------------------------------------------------------
-5. HALAMAN WAQAF (DATA AIW & TANAH WAQAF DARI GOOGLE SHEETS)
-      ------------------------------------------------------------------ -->
+      <!-- 5. HALAMAN WAQAF -->
       <section id="page-waqaf" class="page-section space-y-4">
         <div class="flex items-center justify-between">
           <button type="button" onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20 transition">
@@ -621,7 +577,6 @@
             </p>
           </div>
 
-          <!-- Pencarian & Filter Status Waqaf -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-8 relative">
               <label for="waqaf-search-input" class="sr-only">Cari No. AIW, Wakif, Nadzir, atau Lokasi</label>
@@ -651,15 +606,10 @@
           </div>
         </div>
 
-        <!-- Daftar Hasil Waqaf -->
-        <div id="waqaf-results-container" class="space-y-3">
-          <!-- Dirender oleh JavaScript -->
-        </div>
+        <div id="waqaf-results-container" class="space-y-3"></div>
       </section>
 
-      <!-- -----------------------------------------------------------------
-6. HALAMAN TANYA KUA (FORM KE WHATSAPP 6285111311421)
-      ------------------------------------------------------------------ -->
+      <!-- 6. HALAMAN TANYA KUA -->
       <section id="page-tanya" class="page-section space-y-4">
         <div class="flex items-center justify-between">
           <button type="button" onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20 transition">
@@ -680,7 +630,7 @@
           <form id="whatsapp-consult-form" onsubmit="sendConsultToWhatsApp(event)" class="space-y-4">
             <div>
               <label for="consult-category" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
-1. Kategori Pertanyaan
+                1. Kategori Pertanyaan
               </label>
               <select id="consult-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:border-[#1B5E20] focus:bg-white focus:outline-none">
                 <option value="Pernikahan">Pernikahan</option>
@@ -703,7 +653,7 @@
 
             <div>
               <label for="consult-description" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1.5">
-2. Deskripsi Masalah / Pertanyaan
+                2. Deskripsi Masalah / Pertanyaan
               </label>
               <textarea
                 id="consult-description"
@@ -722,9 +672,7 @@
         </div>
       </section>
 
-      <!-- -----------------------------------------------------------------
-7. HALAMAN LOGIN PEGAWAI & PANEL KELOLA ARSIP (NIKAH & WAQAF)
-      ------------------------------------------------------------------ -->
+      <!-- 7. HALAMAN LOGIN PEGAWAI & PANEL KELOLA ARSIP (NIKAH & WAQAF) -->
       <section id="page-admin" class="page-section space-y-4">
         <div class="flex items-center justify-between">
           <button type="button" onclick="navigateTo('beranda')" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 hover:bg-white/25 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/20 transition">
@@ -792,7 +740,6 @@
             </div>
           </div>
 
-          <!-- Switcher Kelola Pernikahan vs Kelola Waqaf -->
           <div class="grid grid-cols-2 gap-2 p-1.5 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
             <button type="button" id="admin-tab-pernikahan" onclick="switchAdminDataTab('pernikahan')" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#1B5E20] text-white transition">
               Kelola Pernikahan
@@ -907,9 +854,7 @@
                       <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody id="admin-marriage-tbody" class="divide-y divide-slate-100">
-                    <!-- Diisi oleh JavaScript -->
-                  </tbody>
+                  <tbody id="admin-marriage-tbody" class="divide-y divide-slate-100"></tbody>
                 </table>
               </div>
             </div>
@@ -981,9 +926,17 @@
                     </select>
                   </div>
                   <div>
-                    <label for="input-sertifikat-url" class="block text-xs font-bold text-slate-700 mb-1">Link Sertifikat / Dokumen (Opsional)</label>
+                    <label for="input-sertifikat-url" class="block text-xs font-bold text-slate-700 mb-1">Link Sertifikat / AIW Drive (Opsional)</label>
                     <input type="url" id="input-sertifikat-url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:border-[#1B5E20] focus:outline-none" />
                   </div>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300">
+                  <label for="input-waqaf-pdf-file" class="block text-xs font-bold text-slate-700 mb-1">Upload File PDF Sertifikat / AIW ke Drive (Maks. 1,5 MB)</label>
+                  <input type="file" id="input-waqaf-pdf-file" accept="application/pdf" onchange="handleWaqafPdfUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#d8eedf] file:text-[#1B5E20] hover:file:bg-green-200 cursor-pointer" />
+                  <p id="uploaded-waqaf-pdf-status" class="text-[11px] text-slate-500 mt-1">
+                    File PDF yang dipilih akan otomatis diunggah ke Google Drive &amp; ditautkan ke kolom sertifikat_url.
+                  </p>
                 </div>
 
                 <button type="submit" id="submit-admin-waqaf-btn" class="w-full py-3 rounded-2xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2 transition">
@@ -1009,9 +962,7 @@
                       <th class="py-2.5 px-3 font-bold text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody id="admin-waqaf-tbody" class="divide-y divide-slate-100">
-                    <!-- Diisi oleh JavaScript -->
-                  </tbody>
+                  <tbody id="admin-waqaf-tbody" class="divide-y divide-slate-100"></tbody>
                 </table>
               </div>
             </div>
@@ -1021,9 +972,7 @@
 
     </main>
 
-    <!-- ===================================================================
-         BOTTOM NAVIGATION BAR
-    =================================================================== -->
+    <!-- BOTTOM NAVIGATION BAR -->
     <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-1 py-1.5 z-40">
       <div class="grid grid-cols-7 gap-0.5">
         <button type="button" onclick="navigateTo('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[#1B5E20] font-bold transition">
@@ -1064,24 +1013,20 @@
     </nav>
   </div>
 
-<!-- =====================================================================
-       MODAL PREVIEW DOKUMEN ARSIP PERNIKAHAN
-  ===================================================================== -->
+  <!-- MODAL PREVIEW DOKUMEN ARSIP -->
   <div id="pdf-preview-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div id="pdf-preview-card" class="bg-white rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl overflow-hidden transition-all">
       <div class="px-5 py-4 bg-[#1B5E20] text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i data-lucide="file-text" class="w-4 h-4 text-amber-300"></i>
-          <h3 class="text-sm font-bold">Pratinjau Dokumen Arsip Nikah</h3>
+          <h3 id="pdf-modal-title" class="text-sm font-bold">Pratinjau Dokumen Arsip</h3>
         </div>
         <button type="button" onclick="closePdfModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div id="pdf-preview-body" class="p-5 overflow-y-auto space-y-3 bg-slate-50 flex-1 text-xs">
-        <!-- Diisi oleh JavaScript -->
-      </div>
+      <div id="pdf-preview-body" class="p-5 overflow-y-auto space-y-3 bg-slate-50 flex-1 text-xs"></div>
 
       <div class="px-5 py-3.5 bg-white border-t border-slate-100 flex items-center justify-end gap-2">
         <button type="button" onclick="closePdfModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">
@@ -1111,17 +1056,17 @@
       latitude: -6.0772,
       longitude: 106.3578,
       SHEET_API_URL: "https://script.google.com/macros/s/AKfycbwCZM1hYt6bjmYu-1TnLdpmoDj5tTqc5-lBJFi9JyJbTXycT5bHB_C2MQ9-pY9HH5VE/exec",
-      SPREADSHEET_URL: "https://docs.google.com/spreadsheets/d/1l3cDPInT6i6RbCOjAbnt6ZNuClccc7GGZDlXaKdQJrA/edit?gid=2079408176#gid=2079408176",
+      SPREADSHEET_URL: "https://docs.google.com/spreadsheets/d/1WN9ueN_HMrUf1yD7OI7gbAzsxfIC6ywB0DAURx9i40s/edit?gid=0#gid=0",
       DEFAULT_ADMIN_USER: "admin",
       DEFAULT_ADMIN_PIN: "123456"
     };
 
     const STORAGE_KEYS = {
-      MARRIAGE: "sipanda_mekar_arsip_v7",
-      STAFF: "sipanda_mekar_pegawai_v7",
-      WAQAF: "sipanda_mekar_waqaf_v7",
-      SESSION: "sipanda_mekar_sesi_v7",
-      PENDING_SYNC: "sipanda_mekar_pending_sync_v7"
+      MARRIAGE: "sipanda_mekar_arsip_v8",
+      STAFF: "sipanda_mekar_pegawai_v8",
+      WAQAF: "sipanda_mekar_waqaf_v8",
+      SESSION: "sipanda_mekar_sesi_v8",
+      PENDING_SYNC: "sipanda_mekar_pending_sync_v8"
     };
 
     let MARRIAGE_DATABASE = [
@@ -1131,12 +1076,12 @@
         tglAkadRaw: "2026-11-10",
         tglAkad: "10 November 2026",
         tahun: "2026",
-        suami: "Ahmad Fauzi",
-        istri: "Siti Nurhaliza",
+        suami: "Shofwatul Hady",
+        istri: "Melisa Nursalamah",
         lokasiAkad: "KUA Kec. Mekar Baru",
         penghulu: "H. Abdul Rahman, S.Ag",
         status: "Arsip Terverifikasi",
-        pdfUrl: ""
+        pdfUrl: "https://drive.google.com/file/d/1rkVVWcezwHUGJeBeke_c0za2jVCIOYdA/view?usp=drive_link"
       },
       {
         id: "2",
@@ -1163,55 +1108,44 @@
         penghulu: "Drs. H. Syarifuddin",
         status: "Terdaftar",
         pdfUrl: ""
+      },
+      {
+        id: "4",
+        noAkta: "0145/018/XI/2026",
+        tglAkadRaw: "2026-11-27",
+        tglAkad: "27 November 2026",
+        tahun: "2026",
+        suami: "Samsul Bahri",
+        istri: "Lala",
+        lokasiAkad: "KUA Kec. Mekar Baru",
+        penghulu: "H. Fatawi, S.Ag., M.M",
+        status: "Arsip Terverifikasi",
+        pdfUrl: ""
       }
     ];
 
     let STAFF_DATABASE = [
       {
         id: "1",
-        nama: "H. Abdul Rahman, S.Ag",
+        nama: "H. Fatawi, S.Ag., M.M",
         jabatan: "Kepala KUA Kec. Mekar Baru",
-        nip: "197805122005011004",
+        nip: "-",
         foto: "",
         urutan: 1,
-        username: "abdul.rahman",
-        pin: "123456",
+        username: "fatawi",
+        pin: "112233",
         role: "Admin",
         status_akun: "Aktif"
       },
       {
         id: "2",
-        nama: "Drs. H. Syarifuddin",
-        jabatan: "Penghulu Ahli Muda",
-        nip: "198003152008011009",
+        nama: "Abah",
+        jabatan: "Penyuluh Agama Islam",
+        nip: "-",
         foto: "",
         urutan: 2,
-        username: "syarifuddin",
-        pin: "112233",
-        role: "Operator",
-        status_akun: "Aktif"
-      },
-      {
-        id: "3",
-        nama: "Ust. Ahmad Munawar, S.Pd.I",
-        jabatan: "Penyuluh Agama Islam",
-        nip: "198609202014031002",
-        foto: "",
-        urutan: 3,
-        username: "ahmad.munawar",
-        pin: "223344",
-        role: "Operator",
-        status_akun: "Aktif"
-      },
-      {
-        id: "4",
-        nama: "Siti Rahmawati, S.Kom",
-        jabatan: "Pengadministrasi Nikah & Rujuk",
-        nip: "199402142020122008",
-        foto: "",
-        urutan: 4,
-        username: "siti.rahmawati",
-        pin: "334455",
+        username: "abah",
+        pin: "170845",
         role: "Admin",
         status_akun: "Aktif"
       }
@@ -1273,6 +1207,8 @@
     let currentStatusFilter = "ALL";
     let uploadedPdfDataUrl = "";
     let uploadedPdfFileName = "";
+    let uploadedWaqafPdfDataUrl = "";
+    let uploadedWaqafPdfFileName = "";
     let currentStaffSession = null;
     let clockIntervalId = null;
 
@@ -1281,9 +1217,7 @@
         if (window.lucide && typeof window.lucide.createIcons === "function") {
           window.lucide.createIcons();
         }
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function showToast(message) {
@@ -1301,9 +1235,7 @@
           toast.classList.add("hidden");
           toast.classList.remove("flex");
         }, 3000);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function getAvatarFallbackDataUrl(nama) {
@@ -1349,15 +1281,11 @@
 
         window.scrollTo({ top: 0, behavior: "smooth" });
         refreshIcons();
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     /**
-- =====================================================================
-- 1. JADWAL SHOLAT KEC. MEKAR BARU (-6.0772, 106.3578)
-- =====================================================================
+     * 1. JADWAL SHOLAT KEC. MEKAR BARU (-6.0772, 106.3578)
      */
     async function initPrayerTimes() {
       const now = new Date();
@@ -1407,16 +1335,12 @@
           if (h && dateHijriEl) {
             dateHijriEl.textContent = `${h.day} ${h.month?.en || ""} ${h.year} H`.trim();
           }
-          if (badgeEl) {
-            badgeEl.textContent = "Kemenag RI • WIB";
-          }
+          if (badgeEl) badgeEl.textContent = "Kemenag RI • WIB";
         } else if (badgeEl) {
           badgeEl.textContent = "Jadwal Lokal • WIB";
         }
       } catch (err) {
-        if (badgeEl) {
-          badgeEl.textContent = "Jadwal Lokal • WIB";
-        }
+        if (badgeEl) badgeEl.textContent = "Jadwal Lokal • WIB";
       }
 
       updatePrayerClockAndCountdown();
@@ -1499,15 +1423,11 @@
             `;
           }).join("");
         }
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     /**
-- =====================================================================
-- 2. SINKRONISASI DATA GOOGLE SHEETS & GOOGLE APPS SCRIPT
-- =====================================================================
+     * 2. SINKRONISASI DATA GOOGLE SHEETS & GOOGLE APPS SCRIPT
      */
     function normalizeSheetDate(rawVal) {
       if (!rawVal) return "";
@@ -1570,9 +1490,7 @@
             WAQAF_DATABASE = parsedW;
           }
         }
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function saveLocalCaches() {
@@ -1580,9 +1498,7 @@
         localStorage.setItem(STORAGE_KEYS.MARRIAGE, JSON.stringify(MARRIAGE_DATABASE));
         localStorage.setItem(STORAGE_KEYS.STAFF, JSON.stringify(STAFF_DATABASE));
         localStorage.setItem(STORAGE_KEYS.WAQAF, JSON.stringify(WAQAF_DATABASE));
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function queuePendingSync(payload) {
@@ -1590,15 +1506,10 @@
         const raw = localStorage.getItem(STORAGE_KEYS.PENDING_SYNC);
         const queue = raw ? JSON.parse(raw) : [];
         if (Array.isArray(queue)) {
-          queue.push({
-            queuedAt: Date.now(),
-            payload
-          });
+          queue.push({ queuedAt: Date.now(), payload });
           localStorage.setItem(STORAGE_KEYS.PENDING_SYNC, JSON.stringify(queue.slice(-30)));
         }
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     async function sendSinglePost(payload) {
@@ -1608,9 +1519,7 @@
         const res = await fetch(APP_CONFIG.SHEET_API_URL, {
           method: "POST",
           redirect: "follow",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
         if (res.ok) {
@@ -1622,17 +1531,13 @@
             return { ok: true, json: null };
           }
         }
-      } catch (corsOrNetErr) {
-        // Fallback ke no-cors agar request tetap terkirim ke Apps Script
-      }
+      } catch (corsOrNetErr) {}
 
       try {
         await fetch(APP_CONFIG.SHEET_API_URL, {
           method: "POST",
           mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
         return { ok: true, json: null };
@@ -1651,23 +1556,17 @@
         const remaining = [];
         for (const item of queue) {
           const result = await sendSinglePost(item.payload);
-          if (!result.ok) {
-            remaining.push(item);
-          }
+          if (!result.ok) remaining.push(item);
         }
         localStorage.setItem(STORAGE_KEYS.PENDING_SYNC, JSON.stringify(remaining));
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     async function postToAppsScript(payload) {
       if (!APP_CONFIG.SHEET_API_URL) return null;
       await flushPendingSyncQueue();
       const result = await sendSinglePost(payload);
-      if (!result.ok) {
-        queuePendingSync(payload);
-      }
+      if (!result.ok) queuePendingSync(payload);
       return result.json;
     }
 
@@ -1764,9 +1663,7 @@
               syncedFromCloud = true;
             }
 
-            if (syncedFromCloud) {
-              saveLocalCaches();
-            }
+            if (syncedFromCloud) saveLocalCaches();
           }
         } catch (err) {
           syncedFromCloud = false;
@@ -1797,9 +1694,7 @@
     }
 
     /**
-- =====================================================================
-- 3. PENCARIAN DATA PERNIKAHAN & UNDUH PDF
-- =====================================================================
+     * 3. PENCARIAN DATA PERNIKAHAN & UNDUH PDF
      */
     function setStatusFilter(status, btn) {
       currentStatusFilter = status;
@@ -1828,9 +1723,7 @@
         const yearFilter = document.getElementById("search-year-filter")?.value || "ALL";
         const clearBtn = document.getElementById("clear-search-btn");
 
-        if (clearBtn) {
-          clearBtn.classList.toggle("hidden", keyword.length === 0);
-        }
+        if (clearBtn) clearBtn.classList.toggle("hidden", keyword.length === 0);
 
         const results = MARRIAGE_DATABASE.filter(item => {
           const matchKeyword =
@@ -1846,14 +1739,10 @@
         });
 
         const countLabel = document.getElementById("marriage-count-label");
-        if (countLabel) {
-          countLabel.textContent = `Menampilkan ${results.length} data`;
-        }
+        if (countLabel) countLabel.textContent = `Menampilkan ${results.length} data`;
 
         renderMarriageResults(results);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function renderMarriageResults(list) {
@@ -1922,7 +1811,8 @@
 
       refreshIcons();
     }
-function getEmbeddablePdfUrl(rawUrl) {
+
+    function getEmbeddablePdfUrl(rawUrl) {
       if (!rawUrl) return "";
       const url = String(rawUrl).trim();
       if (!url) return "";
@@ -1939,14 +1829,18 @@ function getEmbeddablePdfUrl(rawUrl) {
 
       return url;
     }
-  function openPdfPreview(id) {
+
+    function openPdfPreview(id) {
       try {
         const record = MARRIAGE_DATABASE.find(m => String(m.id) === String(id));
         const body = document.getElementById("pdf-preview-body");
         const modal = document.getElementById("pdf-preview-modal");
         const card = document.getElementById("pdf-preview-card");
+        const modalTitle = document.getElementById("pdf-modal-title");
         const dlBtn = document.getElementById("modal-download-pdf-btn");
         if (!record || !body || !modal) return;
+
+        if (modalTitle) modalTitle.textContent = "Pratinjau Dokumen Arsip Nikah";
 
         const rawPdfUrl = String(record.pdfUrl || "").trim();
         const embedUrl = getEmbeddablePdfUrl(rawPdfUrl);
@@ -1983,7 +1877,7 @@ function getEmbeddablePdfUrl(rawUrl) {
           </div>
         `;
 
-       body.innerHTML = hasPdf
+        body.innerHTML = hasPdf
           ? `
             <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
               <iframe
@@ -2009,9 +1903,50 @@ function getEmbeddablePdfUrl(rawUrl) {
         modal.classList.remove("hidden");
         modal.classList.add("flex");
         refreshIcons();
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
+    }
+
+    function openWaqafCertificatePreview(id) {
+      try {
+        const rec = WAQAF_DATABASE.find(w => String(w.id) === String(id));
+        const body = document.getElementById("pdf-preview-body");
+        const modal = document.getElementById("pdf-preview-modal");
+        const card = document.getElementById("pdf-preview-card");
+        const modalTitle = document.getElementById("pdf-modal-title");
+        const dlBtn = document.getElementById("modal-download-pdf-btn");
+        if (!rec || !body || !modal) return;
+
+        if (modalTitle) modalTitle.textContent = "Pratinjau Dokumen / Sertifikat Waqaf";
+        const embedUrl = getEmbeddablePdfUrl(rec.sertifikatUrl || "");
+        if (card) {
+          card.classList.toggle("max-w-lg", !embedUrl);
+          card.classList.toggle("max-w-3xl", Boolean(embedUrl));
+        }
+
+        body.innerHTML = embedUrl
+          ? `
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
+              <iframe
+                src="${embedUrl}"
+                class="w-full h-[65vh] min-h-[420px] border-0 bg-white"
+                allow="autoplay"
+                loading="lazy"
+                title="Pratinjau Sertifikat Waqaf"
+              ></iframe>
+            </div>
+          `
+          : "";
+
+        if (dlBtn) {
+          dlBtn.onclick = () => {
+            if (rec.sertifikatUrl) window.open(rec.sertifikatUrl, "_blank", "noopener,noreferrer");
+          };
+        }
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        refreshIcons();
+      } catch (e) {}
     }
 
     function closePdfModal() {
@@ -2110,9 +2045,7 @@ function getEmbeddablePdfUrl(rawUrl) {
     }
 
     /**
-- =====================================================================
-- 4. KALKULATOR ZAKAT MADZHAB SYAFI'I
-- =====================================================================
+     * 4. KALKULATOR ZAKAT MADZHAB SYAFI'I
      */
     function formatRupiah(num) {
       const val = Number.isFinite(Number(num)) ? Math.max(0, Math.round(Number(num))) : 0;
@@ -2194,9 +2127,7 @@ function getEmbeddablePdfUrl(rawUrl) {
             statusEl.className = "text-xs font-bold text-emerald-400 mt-0.5";
           }
         }
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function calculateZakatFitrah() {
@@ -2213,9 +2144,7 @@ function getEmbeddablePdfUrl(rawUrl) {
 
         if (kgEl) kgEl.textContent = `${totalKg.toFixed(1).replace(".", ",")} Kg`;
         if (rpEl) rpEl.textContent = formatRupiah(totalRp);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function calculateZakatPertanian() {
@@ -2235,15 +2164,11 @@ function getEmbeddablePdfUrl(rawUrl) {
           if (statusEl) statusEl.textContent = `Belum Mencapai Nisab (< ${nisabKg} Kg)`;
           if (zakatEl) zakatEl.textContent = "0 Kg";
         }
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     /**
-- =====================================================================
-- 5. DAFTAR PEGAWAI KUA KEC. MEKAR BARU
-- =====================================================================
+     * 5. DAFTAR PEGAWAI KUA KEC. MEKAR BARU
      */
     function renderStaffRoster() {
       const grid = document.getElementById("staff-roster-grid");
@@ -2254,6 +2179,8 @@ function getEmbeddablePdfUrl(rawUrl) {
         const rawFoto = String(staff.foto || "").trim();
         const isValidUrlOrData = rawFoto.startsWith("http://") || rawFoto.startsWith("https://") || rawFoto.startsWith("data:image/");
         const imgSrc = isValidUrlOrData ? rawFoto : fallback;
+        const cleanNip = String(staff.nip || "").trim();
+        const showNip = cleanNip && cleanNip !== "-";
 
         return `
           <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm flex flex-col items-center text-center">
@@ -2267,16 +2194,14 @@ function getEmbeddablePdfUrl(rawUrl) {
             </div>
             <p class="text-xs font-extrabold text-slate-900 mt-2.5 leading-snug uppercase">${staff.nama}</p>
             <p class="text-[10px] font-bold uppercase tracking-wider text-[#1B5E20] mt-0.5">${staff.jabatan}</p>
-            ${staff.nip ? `<p class="text-[10px] text-slate-500 mt-0.5 tabular-nums">NIP. ${staff.nip}</p>` : ""}
+            ${showNip ? `<p class="text-[10px] text-slate-500 mt-0.5 tabular-nums">NIP. ${cleanNip}</p>` : ""}
           </div>
         `;
       }).join("");
     }
 
     /**
-- =====================================================================
-- 6. DATA & ARSIP WAQAF (PENCARIAN & FILTER DARI TAB 'waqaf')
-- =====================================================================
+     * 6. DATA & ARSIP WAQAF
      */
     function resetWaqafSearch() {
       const searchEl = document.getElementById("waqaf-search-input");
@@ -2292,9 +2217,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         const statusFilter = document.getElementById("waqaf-status-filter")?.value || "ALL";
         const clearBtn = document.getElementById("clear-waqaf-search-btn");
 
-        if (clearBtn) {
-          clearBtn.classList.toggle("hidden", keyword.length === 0);
-        }
+        if (clearBtn) clearBtn.classList.toggle("hidden", keyword.length === 0);
 
         const results = WAQAF_DATABASE.filter(item => {
           const matchKeyword =
@@ -2310,14 +2233,10 @@ function getEmbeddablePdfUrl(rawUrl) {
         });
 
         const countLabel = document.getElementById("waqaf-count-label");
-        if (countLabel) {
-          countLabel.textContent = `Menampilkan ${results.length} data`;
-        }
+        if (countLabel) countLabel.textContent = `Menampilkan ${results.length} data`;
 
         renderWaqafResults(results);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function renderWaqafResults(list) {
@@ -2380,10 +2299,16 @@ function getEmbeddablePdfUrl(rawUrl) {
             </span>
             ${
               item.sertifikatUrl
-                ? `<a href="${item.sertifikatUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#1B5E20] hover:underline inline-flex items-center gap-1">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    <span>Sertifikat</span>
-                  </a>`
+                ? `<div class="flex items-center gap-3">
+                    <button type="button" onclick="openWaqafCertificatePreview('${item.id}')" class="font-bold text-[#2c6a46] hover:underline inline-flex items-center gap-1">
+                      <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                      <span>Lihat</span>
+                    </button>
+                    <a href="${item.sertifikatUrl}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#1B5E20] hover:underline inline-flex items-center gap-1">
+                      <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      <span>Sertifikat</span>
+                    </a>
+                  </div>`
                 : ""
             }
           </div>
@@ -2394,9 +2319,7 @@ function getEmbeddablePdfUrl(rawUrl) {
     }
 
     /**
-- =====================================================================
-- 7. TANYA KUA -> KIRIM KE WHATSAPP 6285111311421
-- =====================================================================
+     * 7. TANYA KUA -> KIRIM KE WHATSAPP 6285111311421
      */
     function sendConsultToWhatsApp(event) {
       event.preventDefault();
@@ -2430,18 +2353,14 @@ function getEmbeddablePdfUrl(rawUrl) {
     }
 
     /**
-- =====================================================================
-- 8. LOGIN PEGAWAI & PANEL KELOLA ARSIP (PERNIKAHAN & WAQAF)
-- =====================================================================
+     * 8. LOGIN PEGAWAI & PANEL KELOLA ARSIP (PERNIKAHAN & WAQAF)
      */
     function restoreStaffSession() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.nama) {
-            currentStaffSession = parsed;
-          }
+          if (parsed && parsed.nama) currentStaffSession = parsed;
         }
       } catch (e) {
         currentStaffSession = null;
@@ -2458,7 +2377,7 @@ function getEmbeddablePdfUrl(rawUrl) {
 
         const matchedStaff = STAFF_DATABASE.find(s => {
           const matchUsername = s.username && String(s.username).trim().toLowerCase() === lowerUser;
-          const matchNip = s.nip && String(s.nip).trim() === userVal;
+          const matchNip = s.nip && s.nip !== "-" && String(s.nip).trim() === userVal;
           const matchName = s.nama && String(s.nama).trim().toLowerCase() === lowerUser;
           return matchUsername || matchNip || matchName;
         });
@@ -2500,9 +2419,7 @@ function getEmbeddablePdfUrl(rawUrl) {
           currentStaffSession = sessionData;
           try {
             localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(currentStaffSession));
-          } catch (e) {
-            // Aman
-          }
+          } catch (e) {}
 
           const pinInput = document.getElementById("login-pin");
           if (pinInput) pinInput.value = "";
@@ -2537,9 +2454,7 @@ function getEmbeddablePdfUrl(rawUrl) {
       currentStaffSession = null;
       try {
         localStorage.removeItem(STORAGE_KEYS.SESSION);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
       resetAdminMarriageForm();
       resetAdminWaqafForm();
       updateAuthUIState();
@@ -2676,14 +2591,40 @@ function getEmbeddablePdfUrl(rawUrl) {
         reader.onload = function (e) {
           uploadedPdfDataUrl = String(e?.target?.result || "");
           uploadedPdfFileName = file.name;
-          if (statusEl) {
-            statusEl.textContent = `File PDF siap diunggah ke Drive: ${file.name}`;
-          }
+          if (statusEl) statusEl.textContent = `File PDF siap diunggah ke Drive: ${file.name}`;
         };
         reader.readAsDataURL(file);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
+    }
+
+    function handleWaqafPdfUpload(event) {
+      try {
+        const file = event?.target?.files?.[0];
+        const statusEl = document.getElementById("uploaded-waqaf-pdf-status");
+        if (!file) {
+          uploadedWaqafPdfDataUrl = "";
+          uploadedWaqafPdfFileName = "";
+          return;
+        }
+        if (file.type !== "application/pdf") {
+          showToast("Pilih file berformat PDF.");
+          event.target.value = "";
+          return;
+        }
+        if (file.size > 1.5 * 1024 * 1024) {
+          showToast("Ukuran file PDF maksimal 1,5 MB.");
+          event.target.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          uploadedWaqafPdfDataUrl = String(e?.target?.result || "");
+          uploadedWaqafPdfFileName = file.name;
+          if (statusEl) statusEl.textContent = `File PDF sertifikat siap diunggah ke Drive: ${file.name}`;
+        };
+        reader.readAsDataURL(file);
+      } catch (e) {}
     }
 
     function getNextNumericId(arr) {
@@ -2829,9 +2770,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         if (btnEl) btnEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Perbarui Data di Google Sheets</span>`;
         cancelEl?.classList.remove("hidden");
         refreshIcons();
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function resetAdminMarriageForm() {
@@ -2860,9 +2799,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         if (btnEl) btnEl.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Simpan Data ke Google Sheets</span>`;
         cancelEl?.classList.add("hidden");
         refreshIcons();
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     async function deleteMarriageRecord(id) {
@@ -2884,9 +2821,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         }
 
         showToast(`Data ${deleted?.noAkta || ""} dihapus dari arsip & Sheets.`);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     async function saveWaqafRecord(event) {
@@ -2902,7 +2837,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         const lokasiWaqaf = (document.getElementById("input-lokasi-waqaf")?.value || "").trim();
         const peruntukan = (document.getElementById("input-peruntukan")?.value || "").trim();
         const status = document.getElementById("input-waqaf-status")?.value || "Terdaftar AIW";
-        const sertifikatUrl = (document.getElementById("input-sertifikat-url")?.value || "").trim();
+        const sertifikatUrlInput = (document.getElementById("input-sertifikat-url")?.value || "").trim();
 
         if (!noAiw || !tglRaw || !wakif || !nadzir || !jenisHarta || !luasNilai || !lokasiWaqaf || !peruntukan) {
           showToast("Lengkapi seluruh kolom waqaf bertanda bintang (*).");
@@ -2910,6 +2845,10 @@ function getEmbeddablePdfUrl(rawUrl) {
         }
 
         const tglFormatted = formatTanggalIndo(tglRaw);
+        const pdfBase64ToSend = uploadedWaqafPdfDataUrl || "";
+        const safeFileName = uploadedWaqafPdfFileName || `Waqaf_${noAiw.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
+        const chosenCertUrl = pdfBase64ToSend ? "" : (sertifikatUrlInput || "");
+
         let actionName = "add";
         let targetWaqaf = null;
 
@@ -2929,7 +2868,7 @@ function getEmbeddablePdfUrl(rawUrl) {
               lokasiWaqaf,
               peruntukan,
               status,
-              sertifikatUrl
+              sertifikatUrl: chosenCertUrl || (pdfBase64ToSend ? "" : (WAQAF_DATABASE[idx].sertifikatUrl || ""))
             };
             targetWaqaf = WAQAF_DATABASE[idx];
           }
@@ -2946,7 +2885,7 @@ function getEmbeddablePdfUrl(rawUrl) {
             lokasiWaqaf,
             peruntukan,
             status,
-            sertifikatUrl
+            sertifikatUrl: chosenCertUrl
           };
           WAQAF_DATABASE.unshift(targetWaqaf);
         }
@@ -2957,9 +2896,11 @@ function getEmbeddablePdfUrl(rawUrl) {
         resetAdminWaqafForm();
 
         if (targetWaqaf) {
-          await postToAppsScript({
+          const respJson = await postToAppsScript({
             action: actionName,
             sheet: "waqaf",
+            pdf_base64: pdfBase64ToSend,
+            pdf_filename: pdfBase64ToSend ? safeFileName : "",
             data: {
               id: targetWaqaf.id,
               no_aiw: targetWaqaf.noAiw,
@@ -2974,9 +2915,23 @@ function getEmbeddablePdfUrl(rawUrl) {
               sertifikat_url: targetWaqaf.sertifikatUrl || ""
             }
           });
+
+          const returnedCertUrl = String(respJson?.sertifikat_url || respJson?.data?.sertifikat_url || "").trim();
+          if (returnedCertUrl) {
+            const foundIdx = WAQAF_DATABASE.findIndex(w => String(w.id) === String(targetWaqaf.id));
+            if (foundIdx !== -1) {
+              WAQAF_DATABASE[foundIdx].sertifikatUrl = returnedCertUrl;
+              saveLocalCaches();
+              filterWaqafData();
+            }
+          }
         }
 
-        showToast(editId ? "Data waqaf diperbarui & disinkronkan ke Sheets." : "Data waqaf baru disimpan ke Sheets.");
+        showToast(
+          pdfBase64ToSend
+            ? "Data waqaf & PDF sertifikat dikirim ke Google Drive & Sheets."
+            : (editId ? "Data waqaf diperbarui & disinkronkan ke Sheets." : "Data waqaf baru disimpan ke Sheets.")
+        );
       } catch (e) {
         showToast("Gagal menyimpan data waqaf.");
       }
@@ -2997,7 +2952,9 @@ function getEmbeddablePdfUrl(rawUrl) {
         document.getElementById("input-lokasi-waqaf").value = rec.lokasiWaqaf || "";
         document.getElementById("input-peruntukan").value = rec.peruntukan || "";
         document.getElementById("input-waqaf-status").value = rec.status || "Terdaftar AIW";
-        document.getElementById("input-sertifikat-url").value = rec.sertifikatUrl || "";
+        document.getElementById("input-sertifikat-url").value = rec.sertifikatUrl && !String(rec.sertifikatUrl).startsWith("data:") ? rec.sertifikatUrl : "";
+        uploadedWaqafPdfDataUrl = "";
+        uploadedWaqafPdfFileName = "";
 
         const titleEl = document.getElementById("admin-waqaf-form-title");
         const btnEl = document.getElementById("submit-admin-waqaf-btn");
@@ -3007,9 +2964,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         if (btnEl) btnEl.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>Perbarui Data Waqaf</span>`;
         cancelEl?.classList.remove("hidden");
         refreshIcons();
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function resetAdminWaqafForm() {
@@ -3017,6 +2972,13 @@ function getEmbeddablePdfUrl(rawUrl) {
         document.getElementById("admin-waqaf-form")?.reset();
         const idEl = document.getElementById("edit-waqaf-id");
         if (idEl) idEl.value = "";
+        uploadedWaqafPdfDataUrl = "";
+        uploadedWaqafPdfFileName = "";
+
+        const statusEl = document.getElementById("uploaded-waqaf-pdf-status");
+        if (statusEl) {
+          statusEl.textContent = "File PDF yang dipilih akan otomatis diunggah ke Google Drive & ditautkan ke kolom sertifikat_url.";
+        }
 
         const titleEl = document.getElementById("admin-waqaf-form-title");
         const btnEl = document.getElementById("submit-admin-waqaf-btn");
@@ -3026,9 +2988,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         if (btnEl) btnEl.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Simpan Data Waqaf ke Google Sheets</span>`;
         cancelEl?.classList.add("hidden");
         refreshIcons();
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     async function deleteWaqafRecord(id) {
@@ -3050,9 +3010,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         }
 
         showToast(`Data waqaf ${deleted?.noAiw || ""} dihapus.`);
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     }
 
     function refreshAdminDashboardUI() {
@@ -3159,9 +3117,6 @@ function getEmbeddablePdfUrl(rawUrl) {
       refreshIcons();
     }
 
-    /**
-- Inisialisasi aplikasi saat DOM siap
-     */
     window.addEventListener("DOMContentLoaded", () => {
       try {
         refreshIcons();
@@ -3172,9 +3127,7 @@ function getEmbeddablePdfUrl(rawUrl) {
         calculateZakatFitrah();
         calculateZakatPertanian();
         navigateTo("beranda");
-      } catch (e) {
-        // Aman
-      }
+      } catch (e) {}
     });
   </script>
 </body>
